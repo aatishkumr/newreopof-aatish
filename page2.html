@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Congratulations</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 30px;
+      width: 380px;
+      text-align: center;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      color: #ff4f7a;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Teddy animation */
+    .teddy {
+      font-size: 90px;
+      margin: 20px 0;
+      animation: popIn 1.2s ease forwards;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4f7a;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #e84368;
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>🎉 Congratulations 🎉</h1>
+
+    <p>
+      Do you remember this date? ❤️  
+      <br>
+      Since you remembered it,  
+      I have a gift for you 🎁  
+      <br>
+      A little surprise ✨
+    </p>
+
+    <div class="teddy">🧸</div>
+
+    <p>
+      This is a teddy for you 💕  
+      <br>
+      If you want another teddy,  
+      you will have to answer the next question 😄
+    </p>
+
+    <button onclick="goNext()">Next ➡️</button>
+  </div>
+
+  <script>
+    function goNext() {
+      window.location.href = "page3.html";
+    }
+  </script>
+
+</body>
+</html>

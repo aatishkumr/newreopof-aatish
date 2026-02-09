@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Last Question 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ff9a9e, #fecfef);
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      width: 400px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      color: #ff4f7a;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 15px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4f7a;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #e84368;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Last Question 💖</h2>
+
+    <p>
+      Tell me, who was my sweetest baby before you ? ✨
+      <br>
+        (Hint: It's a 5 letter name starting with 'R' and ending with 'u')
+    </p>
+
+    <input type="text" id="answerInput" placeholder="Type your answer">
+
+    <br>
+    <button onclick="checkAnswer()">Next ➡️</button>
+
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      const userAnswer = document.getElementById("answerInput").value.toLowerCase().trim();
+      const correctAnswer = "rekhu"; // Change to your correct answer
+
+      if (userAnswer === correctAnswer) {
+        // Correct → go to next page
+        window.location.href = "page7.html"; // Replace with your next slide
+      } else {
+        // Wrong → show error
+        document.getElementById("errorMsg").innerText =
+          "Oops 😅 That's not correct. Try again!";
+      }
+    }
+  </script>
+
+</body>
+</html>

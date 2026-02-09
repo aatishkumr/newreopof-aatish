@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Teddy Day 🧸❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ffb6c1, #ffe4e1);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .message-box {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      max-width: 600px;
+      animation: fadeIn 1s ease;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4f7a;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #e84368;
+    }
+
+    .teddy {
+      display: none; /* initially hidden */
+      font-size: 100px;
+      margin-top: 20px;
+      animation: popIn 1s ease forwards;
+    }
+
+    audio {
+      display: none; /* will play automatically on click */
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="message-box" id="messageBox">
+    <h2>Last One Tapped ❤️</h2>
+    <p>
+      Happy Teddy Day 🧸❤️<br><br>
+      Sach me na, mujhe pata hai Teddy Day thoda cute aur thoda funny sa festival lagta hai… par aaj ke din mujhe bas apki yaad thodi extra aa rahi hai… <br>
+      <!-- Paste the rest of your full message here -->
+      Aur funny sach — agar ap teddy hote na, toh main apko kabhi kisi ko deta hi nahi… khud hi rakh leta. 😌
+      <br><br>
+      Bas itna yaad rakhna — ap important ho, special ho, aur haan… thode cute bhi ho (thode hi 😄).  
+      <br><br>
+      Happy Teddy Day… aur haan, aaj extra smile karna, warna teddy complain karega mujhse. 🧸✨
+    </p>
+  </div>
+
+  <button id="revealBtn">Tap to Reveal Surprise 🎁</button>
+
+  <div class="teddy" id="teddy">🧸</div>
+
+  <!-- Audio -->
+  <audio id="audio" src="song.mp4"></audio> <!-- replace with your audio -->
+
+  <script>
+    const btn = document.getElementById("revealBtn");
+    const teddy = document.getElementById("teddy");
+    const audio = document.getElementById("audio");
+
+    btn.addEventListener("click", () => {
+      // Play audio
+      audio.style.display = "block";
+      audio.play();
+
+      // Show teddy with animation
+      teddy.style.display = "block";
+
+      // Optional: hide button after click
+      btn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>

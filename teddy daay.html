@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Our First Meet</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-image: url("bunny.jpg"); /* अपनी image का नाम */
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      width: 350px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <p>
+      ❤️ ENTER THE DATE WHEN WE MET FIRST TIME? ❤️
+    </p>
+
+    <input type="date" id="dateInput">
+    <br>
+    <button onclick="checkDate()">Next</button>
+
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <script>
+    function checkDate() {
+      const userDate = document.getElementById("dateInput").value;
+      const correctDate = "2024-05-29"; 
+
+      if (userDate === correctDate) {
+        window.location.href = "page2.html";
+      } else {
+        document.getElementById("errorMsg").innerText =
+          "गलत date है 😔 फिर से try करो";
+      }
+    }
+  </script>
+
+</body>
+</html>

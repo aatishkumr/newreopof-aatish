@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dance Time 💃</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #fbc2eb, #a6c1ee);
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      color: #ff4f7a;
+      margin-bottom: 20px;
+    }
+
+    button {
+      font-size: 40px; /* emoji big size */
+      padding: 15px 25px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: #ffe0f0;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.2);
+      background: #ffccd9;
+    }
+
+    video {
+      display: none;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      margin-top: 20px;
+    }
+
+    #nextBtn {
+      display: none;
+      margin-top: 20px;
+      padding: 10px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4f7a;
+      color: white;
+      cursor: pointer;
+    }
+
+    #nextBtn:hover {
+      background: #e84368;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box" id="danceBox">
+    <h2>If you want to watch me dancing, click 5 times ❤️</h2>
+    <button id="danceBtn">💋</button>
+  </div>
+
+  <!-- Video -->
+  <video id="danceVideo" controls>
+    <source src="cheeeku.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Next Button -->
+  <button id="nextBtn" onclick="goNext()">Next ➡️</button>
+
+  <script>
+    let clickCount = 0;
+    const maxClicks = 5;
+
+    const btn = document.getElementById("danceBtn");
+    const box = document.getElementById("danceBox");
+    const video = document.getElementById("danceVideo");
+    const nextBtn = document.getElementById("nextBtn");
+
+    btn.addEventListener("click", () => {
+      clickCount++;
+      if(clickCount >= maxClicks) {
+        // Hide button box, show video
+        box.style.display = "none";
+        video.style.display = "block";
+        video.play();
+
+        // After 10 seconds, show next button
+        setTimeout(() => {
+          nextBtn.style.display = "inline-block";
+        }, 10000); // 10000 ms = 10 sec
+      }
+    });
+
+    function goNext() {
+      window.location.href = "page6.html"; // Replace with your next page
+    }
+  </script>
+
+</body>
+</html>

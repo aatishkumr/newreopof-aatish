@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Surprise ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ff9a9e, #ffcce7);
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      color: #ff4f7a;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .pngImage {
+      width: 200px;
+      height: auto;
+      display: none; /* initially hidden */
+      margin: 20px auto;
+      animation: popIn 1s ease forwards;
+    }
+
+    button {
+      display: none; /* initially hidden */
+      margin-top: 20px;
+      padding: 10px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4f7a;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #e84368;
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Hehe I Love You ❤️ You got the right answer!</h2>
+
+    <img src="rekhu.jpeg" alt="Love PNG" class="pngImage" id="loveImage">
+
+    <button id="nextBtn" onclick="nextPage()">Next ➡️</button>
+  </div>
+
+  <script>
+    const image = document.getElementById("loveImage");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // Show PNG with animation
+    image.style.display = "block";
+
+    // Show next button 2 seconds later
+    setTimeout(() => {
+      nextBtn.style.display = "inline-block";
+    }, 2000);
+
+    function nextPage() {
+      // Redirect or do something
+      window.location.href = "page8.html"; // replace with any page if needed
+    }
+  </script>
+
+</body>
+</html>
